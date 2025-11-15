@@ -14,7 +14,6 @@ import org.openjdk.jmh.infra.Blackhole;
 @Measurement(iterations = 5, time = 1, timeUnit = TimeUnit.SECONDS) // Actual measurement iterations
 public class IterationIntListBenchmark {
 
-	// Define the size of the list
 	private static final int LIST_SIZE = 100_000;
 	private List<Integer> data;
 
@@ -26,10 +25,6 @@ public class IterationIntListBenchmark {
 		}
 	}
 
-	/**
-	 * Benchmarks the enhanced for-each loop (Iterator-based for Collections).
-	 * @param bh The Blackhole prevents dead code elimination.
-	 */
 	@Benchmark
 	public void forEachLoop(Blackhole bh) {
 		int sum = 0;
@@ -39,14 +34,8 @@ public class IterationIntListBenchmark {
 		bh.consume(sum); // Consume the result to ensure computation isn't optimized out
 	}
 
-	/**
-	 * Benchmarks the sequential Stream iteration using forEach.
-	 * @param bh The Blackhole prevents dead code elimination.
-	 */
 	@Benchmark
 	public void streamIteration(Blackhole bh) {
-		// Stream operations are generally meant to be stateless,
-		// so we use a reduce operation to get a result.
 		int sum = data.stream()
 				.mapToInt(Integer::intValue) // Optional: avoid autoboxing overhead within the stream
 				.sum();

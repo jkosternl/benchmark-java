@@ -28,7 +28,6 @@ public class IterationObjectsBenchmark {
 	private record Car(int seats, int travelledDistance, String name) {
 	}
 
-	// Define the size of the list
 	private static final int LIST_SIZE = 100_000;
 	private List<Car> data;
 	private final Random random = new Random();
